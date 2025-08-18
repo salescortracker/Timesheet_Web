@@ -1,0 +1,52 @@
+<!-- Top Navbar -->
+<nav class="navbar navbar-dark bg-primary px-3">
+  <a class="navbar-brand" href="#">TimeSheets ERP</a>
+  <div class="d-flex align-items-center text-white">
+    <span class="me-3">Welcome, {{ userName }}</span>
+    <span class="me-3">{{ dateTime | date:'medium' }}</span>
+    <button class="btn btn-light btn-sm" (click)="logout()">Logout</button>
+  </div>
+</nav>
+
+<div class="d-flex" style="height: calc(100vh - 56px);">
+  <!-- Sidebar -->
+  <div class="bg-light border-end p-3" style="width: 240px;">
+    <ul class="nav flex-column">
+
+      <!-- Add Timesheet (all roles, but disable for non-admins/managers/hr) -->
+      <li class="nav-item">
+        <a class="nav-link"
+           [class.disabled]="!isPrivilegedUser"
+           routerLink="daily-entry"
+           routerLinkActive="active">Add Timesheet</a>
+      </li>
+
+      <!-- Reports (only visible to Admin/Manager/HR) -->
+      <li class="nav-item" *ngIf="isPrivilegedUser">
+        <a class="nav-link" routerLink="reports" routerLinkActive="active">Reports</a>
+      </li>
+
+      <!-- Timesheet Approval (all can see, only privileged can edit) -->
+      <li class="nav-item">
+        <a class="nav-link"
+           [class.disabled]="!isPrivilegedUser"
+           routerLink="approval"
+           routerLinkActive="active">Timesheet Approval</a>
+      </li>
+
+      <!-- Project Management (all can see, only privileged can edit) -->
+      <li class="nav-item">
+        <a class="nav-link"
+           [class.disabled]="!isPrivilegedUser"
+           routerLink="projects"
+           routerLinkActive="active">Project Management</a>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="flex-grow-1 p-4 overflow-auto">
+    <router-outlet></router-outlet>
+  </div>
+</div>

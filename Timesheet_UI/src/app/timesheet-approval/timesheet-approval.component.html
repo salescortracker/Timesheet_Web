@@ -1,0 +1,52 @@
+<div class="card">
+  <h3>Timesheet Approval</h3>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Employee</th>
+        <th>Project</th>
+        <th>Task</th>
+        <th>Hours</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ts of timesheets">
+        <td>{{ ts.date }}</td>
+        <td>{{ ts.employee }}</td>
+        <td>{{ ts.project }}</td>
+        <td>{{ ts.task }}</td>
+        <td>{{ ts.hours }}</td>
+        <td>{{ ts.status }}</td>
+        <td>
+          <button class="btn btn-success btn-sm me-1" (click)="approve(ts)">Approve</button>
+          <button class="btn btn-danger btn-sm" (click)="openRejectPopup(ts)">Reject</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <button class="btn btn-primary mt-3" (click)="bulkApprove()">Bulk Approve</button>
+</div>
+
+<!-- Reject Comment Popup -->
+<div *ngIf="showRejectPopup" class="modal fade show d-block" style="background: rgba(0,0,0,0.5);">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5>Reject Timesheet</h5></div>
+      <div class="modal-body">
+        <label>Approval Status</label>
+        <select [(ngModel)]="rejectStatus" class="form-select">
+          <option value="Rejected">Rejected</option>
+        </select>
+        <label class="mt-2">Comments</label>
+        <textarea [(ngModel)]="rejectComment" class="form-control"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" (click)="closeRejectPopup()">Cancel</button>
+        <button class="btn btn-danger" (click)="reject()">Reject</button>
+      </div>
+    </div>
+  </div>
+</div>

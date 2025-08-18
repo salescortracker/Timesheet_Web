@@ -1,0 +1,54 @@
+<div class="container mt-4">
+  <h3 class="mb-4">Daily Timesheet Entry</h3>
+  <form>
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <label class="form-label">Date</label>
+        <input type="date" class="form-control" [(ngModel)]="date" name="date">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Project</label>
+        <select class="form-select" [(ngModel)]="project" name="project">
+          <option value="">Select Project</option>
+          <option>Project A</option>
+          <option>Project B</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Task</label>
+        <select class="form-select" [(ngModel)]="task" name="task">
+          <option value="">Select Task</option>
+          <option>Design</option>
+          <option>Development</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-3">
+        <label class="form-label">Start Time</label>
+        <input type="time" class="form-control" [(ngModel)]="startTime" (change)="calculateHours()" name="startTime">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">End Time</label>
+        <input type="time" class="form-control" [(ngModel)]="endTime" (change)="calculateHours()" name="endTime">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Break Time (mins)</label>
+        <input type="number" class="form-control" [(ngModel)]="breakTime" (change)="calculateHours()" name="breakTime">
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Total Hours</label>
+        <input type="text" class="form-control" [(ngModel)]="totalHours" name="totalHours" readonly>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Work Description</label>
+      <textarea class="form-control" [(ngModel)]="description" name="description"></textarea>
+    </div>
+
+    <button type="button" class="btn btn-secondary me-2" (click)="saveDraft()">Save Draft</button>
+    <button type="button" class="btn btn-primary" (click)="submitApproval()">Submit for Approval</button>
+  </form>
+</div>

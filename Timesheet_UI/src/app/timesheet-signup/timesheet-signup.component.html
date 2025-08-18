@@ -1,0 +1,53 @@
+<div class="container mt-5">
+  <div class="card p-4 mx-auto" style="max-width: 500px;">
+    <h4 class="mb-4 text-center">Sign Up</h4>
+    <form>
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" [(ngModel)]="fullName" name="fullName" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" [(ngModel)]="email" name="email" class="form-control" required>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Password</label>
+          <input type="password" [(ngModel)]="password" name="password" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Confirm Password</label>
+          <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" class="form-control" required>
+        </div>
+      </div>
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <label class="form-label">Role</label>
+          <select [(ngModel)]="role" name="role" class="form-select" required>
+            <option value="">Select Role</option>
+            <option>Admin</option>
+            <option>Manager</option>
+            <option>Employee</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Department</label>
+          <select [(ngModel)]="department" name="department" class="form-select" required>
+            <option value="">Select Department</option>
+            <option>HR</option>
+            <option>IT</option>
+            <option>Finance</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" [(ngModel)]="phone" name="phone" class="form-control">
+      </div>
+      <button type="button" class="btn btn-success w-100" (click)="signup()">Sign Up</button>
+      <p class="text-center mt-3">
+        <a routerLink="/">Back to Login</a>
+      </p>
+    </form>
+  </div>
+</div>

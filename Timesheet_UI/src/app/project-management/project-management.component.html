@@ -1,0 +1,31 @@
+<div class="card">
+  <h3>Project Management</h3>
+  <form (ngSubmit)="saveProject()">
+    <label>Project Name</label>
+    <input type="text" [(ngModel)]="project.name" name="name" class="form-control">
+
+    <label>Project Code</label>
+    <input type="text" [(ngModel)]="project.code" name="code" class="form-control">
+
+    <label>Start Date</label>
+    <input type="date" [(ngModel)]="project.start" name="start" class="form-control">
+
+    <label>End Date</label>
+    <input type="date" [(ngModel)]="project.end" name="end" class="form-control">
+
+    <label>Manager</label>
+    <select [(ngModel)]="project.manager" name="manager" class="form-select">
+      <option>John Manager</option>
+      <option>Jane Manager</option>
+    </select>
+
+    <label>Budget Hours</label>
+    <input type="number" [(ngModel)]="project.budget" name="budget" class="form-control">
+
+    <label>Description</label>
+    <textarea [(ngModel)]="project.description" name="description" class="form-control"></textarea>
+
+    <button type="submit" class="btn btn-primary mt-3">Save</button>
+    <button type="button" class="btn btn-secondary mt-3" (click)="cancel()">Cancel</button>
+  </form>
+</div>
